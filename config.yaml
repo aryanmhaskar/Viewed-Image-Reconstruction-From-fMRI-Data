@@ -1,0 +1,74 @@
+# =============================================================================
+# VIM-1 Deep Image Reconstruction — Configuration
+# =============================================================================
+# All hyperparameters in one place. Override via command line or edit here.
+
+# --- Data paths ---
+data:
+  stimuli_path: "data/Stimuli.mat"           # Path to Stimuli.mat
+  responses_path: "data/EstimatedResponses.mat"  # Path to EstimatedResponses.mat
+  subject: 1                                  # Subject number (1 or 2)
+  output_dir: "outputs"
+
+# --- ROI selection ---
+roi:
+  # Which ROIs to include. Options: V1=1, V2=2, V3=3, V3A=4, V3B=5, V4=6, LO=7
+  # Use "all" to include all voxels, or list specific ROI indices
+  use: "all"
+  # use: [1, 2, 3]  # Example: V1 + V2 + V3 only
+
+# --- PCA ---
+pca:
+  n_components: 500          # Number of PCA components to retain
+  variance_threshold: null   # Alternative: retain components explaining this fraction
+                             # of variance (e.g., 0.95). Overrides n_components if set.
+
+# --- VGG19 feature extraction ---
+vgg19:
+  # Layers to extract features from (Shen et al. 2019 used conv1_1 through conv5_1)
+  layers:
+    - "conv1_1"   # features.0
+    - "conv2_1"   # features.5
+    - "conv3_1"   # features.10
+    - "conv4_1"   # features.19
+    - "conv5_1"   # features.28
+  # Image preprocessing
+  image_size: 224            # VGG19 expects 224x224
+  normalize: true            # Apply ImageNet normalization
+
+# --- Ridge regression decoders ---
+decoder:
+  alphas:                    # Ridge regularization strengths to search
+    - 1.0
+    - 10.0
+    - 100.0
+    - 1000.0
+    - 10000.0
+    - 100000.0
+  cv_folds: 5               # Cross-validation folds for alpha selection
+
+# --- Image reconstruction (gradient descent) ---
+reconstruction:
+  n_iterations: 500          # Number of optimization steps
+  learning_rate: 0.02        # Step size for pixel optimization
+  optimizer: "adam"           # "adam" or "sgd" or "lbfgs"
+  # Per-layer loss weights (should match vgg19.layers order)
+  layer_weights:
+    conv1_1: 1.0
+    conv2_1: 1.0
+    conv3_1: 1.0
+    conv4_1: 1.0
+    conv5_1: 1.0
+  # Regularization
+  tv_weight: 0.001           # Total variation regularization weight
+  l2_weight: 0.0             # L2 pixel norm weight
+  # Initialization
+  init: "gray"               # "gray", "random", or "mean_image"
+
+# --- Evaluation ---
+evaluation:
+  metrics:
+    - "pearson"              # Pixel-level Pearson correlation
+    - "ssim"                 # Structural similarity index
+  n_shuffles: 1000           # Number of shuffled baselines for significance
+  significance_level: 0.05

@@ -1,0 +1,27 @@
+# Core scientific computing
+numpy>=1.24
+scipy>=1.10
+scikit-learn>=1.2
+h5py>=3.8
+tables>=3.8
+
+# Deep learning
+torch>=2.0
+torchvision>=0.15
+
+# Image quality metrics
+scikit-image>=0.20
+
+# Visualization
+matplotlib>=3.7
+seaborn>=0.12
+
+# Configuration
+pyyaml>=6.0
+
+# Progress bars
+tqdm>=4.65
+
+# Jupyter (for notebooks)
+jupyter>=1.0
+ipykernel>=6.0
