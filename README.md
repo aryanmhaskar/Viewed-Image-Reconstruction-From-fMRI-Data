@@ -5,7 +5,7 @@
 Reconstructing viewed natural images from fMRI voxel activity in early visual cortex,
 using the Kay et al. (2008) vim-1 dataset and a Shen et al. (2019)-inspired pipeline.
 
-**Team:** Grace Hwang, Sejal Mohapatra, Tapan Sapre, Aryan Mhasker
+**Team:** Grace Hwang, Sejal Mohapatra, Tapan Sapre, Aryan Mhaskar
 
 ---
 
